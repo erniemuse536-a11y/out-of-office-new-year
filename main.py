@@ -15,6 +15,9 @@ LINE = (
 
 
 def validate(text):
+    """Validate the out-of-office line: a single-line string of 1-280 chars."""
+    if not isinstance(text, str):
+        raise ValueError(f"line must be text, got {type(text).__name__}")
     if not 1 <= len(text) <= 280:
         raise ValueError(f"line length must be 1-280, got {len(text)}")
     if "\n" in text or "\r" in text:
